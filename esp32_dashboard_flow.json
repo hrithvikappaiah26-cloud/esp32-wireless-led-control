@@ -1,0 +1,338 @@
+[
+    {
+        "id": "p4tab0000001",
+        "type": "tab",
+        "label": "ESP32 Wireless Control"
+    },
+    {
+        "id": "p4intemp",
+        "type": "mqtt in",
+        "z": "p4tab0000001",
+        "name": "Receive temperature",
+        "topic": "hrithvik26/p4/temp",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "p4broker001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 240,
+        "wires": [
+            [
+                "p4gtemp"
+            ]
+        ]
+    },
+    {
+        "id": "p4gtemp",
+        "type": "ui-gauge",
+        "z": "p4tab0000001",
+        "name": "Temperature gauge",
+        "group": "p4group001",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "6",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "°C",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#e8710a"
+            }
+        ],
+        "min": 0,
+        "max": 80,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 470,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "p4inhum",
+        "type": "mqtt in",
+        "z": "p4tab0000001",
+        "name": "Receive humidity",
+        "topic": "hrithvik26/p4/hum",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "p4broker001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 300,
+        "wires": [
+            [
+                "p4ghum"
+            ]
+        ]
+    },
+    {
+        "id": "p4ghum",
+        "type": "ui-gauge",
+        "z": "p4tab0000001",
+        "name": "Humidity gauge",
+        "group": "p4group001",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "6",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "%",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#1a73e8"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 450,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "p4btnON",
+        "type": "ui-button",
+        "z": "p4tab0000001",
+        "group": "p4group001",
+        "name": "LED ON",
+        "label": "LED ON",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "#ffffff",
+        "bgcolor": "#2e7d32",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "#2e7d32",
+        "textColor": "#ffffff",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 160,
+        "y": 60,
+        "wires": [
+            [
+                "p4out00002"
+            ]
+        ]
+    },
+    {
+        "id": "p4btnOFF",
+        "type": "ui-button",
+        "z": "p4tab0000001",
+        "group": "p4group001",
+        "name": "LED OFF",
+        "label": "LED OFF",
+        "order": 5,
+        "width": "3",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "#ffffff",
+        "bgcolor": "#c62828",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "#c62828",
+        "textColor": "#ffffff",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            [
+                "p4out00002"
+            ]
+        ]
+    },
+    {
+        "id": "p4out00002",
+        "type": "mqtt out",
+        "z": "p4tab0000001",
+        "name": "Send LED command",
+        "topic": "hrithvik26/p4/led",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "p4broker001",
+        "x": 440,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "p4inled2",
+        "type": "mqtt in",
+        "z": "p4tab0000001",
+        "name": "LED feedback",
+        "topic": "hrithvik26/p4/led",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "p4broker001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 180,
+        "wires": [
+            [
+                "p4txt00001"
+            ]
+        ]
+    },
+    {
+        "id": "p4txt00001",
+        "type": "ui-text",
+        "z": "p4tab0000001",
+        "group": "p4group001",
+        "order": 6,
+        "width": "6",
+        "height": "1",
+        "name": "Last LED command",
+        "label": "Last LED command",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "className": "",
+        "x": 430,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "p4broker001",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "p4group001",
+        "type": "ui-group",
+        "name": "Wireless LED and Sensor",
+        "page": "p4page0001",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "p4page0001",
+        "type": "ui-page",
+        "name": "ESP32 Control",
+        "ui": "uibase01",
+        "path": "/esp32",
+        "icon": "chip",
+        "layout": "grid",
+        "theme": "uitheme01",
+        "order": 2,
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "uibase01",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "navigationStyle": "default",
+        "titleBarStyle": "default"
+    },
+    {
+        "id": "uitheme01",
+        "type": "ui-theme",
+        "name": "Default",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0f7a3d",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "7686382c02a01082",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.41.0"
+        }
+    }
+]
